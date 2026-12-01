@@ -41,8 +41,13 @@
 }
 
 /* Background behind the presentation, top bar and action bar */
+/* .bbb-navigation and .bbb-sidebar-content are the backdrops behind the icon
+   bar and the sidebar panel. From bigbluebutton/bigbluebutton#26577 (after
+   4.0.5) the client leaves them and the two bars transparent, so a
+   background on body is enough; these rules stay for 4.0.5. */
 body,
-#layout > div:not([data-test]),
+.bbb-navigation,
+.bbb-sidebar-content,
 .bbb-navbar,
 .bbb-actions-bar {
   background-color: var(--theme-background) !important;
