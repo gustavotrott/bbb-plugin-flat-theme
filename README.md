@@ -5,7 +5,19 @@ A theme plugin for the BigBlueButton 4.0 HTML5 client. It is pure CSS, so you ca
 - **As a plugin** (`pluginManifests`): no client rebuild and nothing else to configure.
 - **As a plain stylesheet** (`customStyleUrl`): one static `theme.css` with every icon inlined, if you would rather not run a plugin. See [Use it as a custom style](#use-it-as-a-custom-style-css-only).
 
-> **Requires BigBlueButton 4.0.1 or later.** The theme styles the client through its static `bbb-*` classes (`bbb-avatar--presenter`, `bbb-navigation__item--active`...), added in 4.0.1 ([#26193](https://github.com/bigbluebutton/bigbluebutton/pull/26193)). For 4.0.0, use the [4.0.0 stylesheet](#use-it-as-a-custom-style-css-only), or the plugin from the [`bbb-4.0.0`](https://github.com/gustavotrott/bbb-plugin-flat-theme/tree/bbb-4.0.0) branch.
+## Pick the version for your BigBlueButton
+
+The theme comes in two versions. Check your BigBlueButton version (`sudo bbb-conf --check`, or `dpkg -l bbb-html5`) and use the matching row:
+
+| BigBlueButton | Plugin manifest (`pluginManifests`) | Stylesheet (`customStyleUrl`) |
+|---|---|---|
+| **4.0.5 or later** | `https://gustavotrott.github.io/bbb-plugin-flat-theme/manifest.json` | `https://gustavotrott.github.io/bbb-plugin-flat-theme/theme.css` |
+| **4.0.0 to 4.0.4** | `https://gustavotrott.github.io/bbb-plugin-flat-theme/4.0.0/manifest.json` | `https://gustavotrott.github.io/bbb-plugin-flat-theme/4.0.0/theme.css` |
+
+- **4.0.5 or later** ([`src/theme.css`](src/theme.css)) styles the client only through its static `bbb-*` classes (`bbb-media-sharing__option`, `bbb-presentation-toolbar__prev`...), most of them added in 4.0.5 ([#26415](https://github.com/bigbluebutton/bigbluebutton/pull/26415)). It is the one that gets new changes.
+- **4.0.0 to 4.0.4** ([`src/4.0.0/theme.css`](src/4.0.0/theme.css)) is the same theme frozen at 0.8.1. Where those versions have no class, it goes by `data-test` attributes, ids and the structure of the page. On 4.0.0 a few details do not show (the presenter badge in the user list, the color of your own chat messages, the ring on the avatar of whoever speaks and the unread dot on the icon bar), and the pinned message keeps the client's own look on every version: the selector it needed made the whiteboard freeze.
+
+Use the plugin or the stylesheet, not both. The `4.0.1/` and `4.0.3/` URLs of earlier versions of this README still work and serve the 4.0.0 to 4.0.4 version.
 
 ![Flat theme on BigBlueButton 4.0](docs/after.jpg)
 
@@ -113,6 +125,8 @@ The plugin is hosted on GitHub Pages. Pass its manifest when you create a meetin
 pluginManifests=[{"url":"https://gustavotrott.github.io/bbb-plugin-flat-theme/manifest.json"}]
 ```
 
+On BigBlueButton 4.0.0 to 4.0.4, use `https://gustavotrott.github.io/bbb-plugin-flat-theme/4.0.0/manifest.json` instead.
+
 You can add it to the `create` call in [API Mate](https://mconf.github.io/api-mate/) or in your own integration. The BigBlueButton server reads the manifest when the meeting is created, so it must reach `github.io`. The participants' browsers load the plugin from there too.
 
 ## Install on your server
@@ -130,8 +144,13 @@ These steps install from the latest [release](https://github.com/gustavotrott/bb
 2. Add the manifest to `pluginManifests` in `/etc/bigbluebutton/bbb-web.properties`. Keep the other plugins you already have in the list:
 
    ```properties
+   # BigBlueButton 4.0.5 or later
    pluginManifests=[{"url":"https://<your-server>/plugins/bbb-plugin-flat-theme/manifest.json"}]
+   # BigBlueButton 4.0.0 to 4.0.4
+   pluginManifests=[{"url":"https://<your-server>/plugins/bbb-plugin-flat-theme/4.0.0/manifest.json"}]
    ```
+
+   The download has both versions: the one for 4.0.5 or later at the top of the folder, the one for 4.0.0 to 4.0.4 in `4.0.0/`.
 
 3. Restart bbb-web:
 
@@ -141,7 +160,7 @@ These steps install from the latest [release](https://github.com/gustavotrott/bb
 
 Meetings created from then on load the theme. To update, run step 1 again. No restart is needed.
 
-You can skip the download and put the GitHub Pages manifest (`https://gustavotrott.github.io/bbb-plugin-flat-theme/manifest.json`) in `bbb-web.properties` instead. The theme then always follows the latest version on `main`.
+You can skip the download and put the GitHub Pages manifest for your version ([table above](#pick-the-version-for-your-bigbluebutton)) in `bbb-web.properties` instead. The theme then always follows `main`.
 
 If you used a `customStyleUrl` before, remove it from `/etc/bigbluebutton/bbb-html5.yml` and restart `bbb-apps-akka` as well: the client settings are stored per meeting by akka-apps, which only reads that file on startup.
 
@@ -149,23 +168,15 @@ If you used a `customStyleUrl` before, remove it from `/etc/bigbluebutton/bbb-ht
 
 The build also writes `dist/theme.css`: the same theme as one static stylesheet, with the icons inlined as data URIs. The client adds it as a `<link rel="stylesheet">`, so nothing runs besides the CSS. Use the plugin or the stylesheet, not both.
 
-Pick the stylesheet for your BigBlueButton version:
-
-| BigBlueButton | Stylesheet |
-|---|---|
-| 4.0.3 or later (with [#26415](https://github.com/bigbluebutton/bigbluebutton/pull/26415)) | `https://gustavotrott.github.io/bbb-plugin-flat-theme/4.0.3/theme.css` |
-| 4.0.1 and 4.0.2 | `https://gustavotrott.github.io/bbb-plugin-flat-theme/4.0.1/theme.css` |
-| 4.0.0 | `https://gustavotrott.github.io/bbb-plugin-flat-theme/4.0.0/theme.css` |
-
-`https://gustavotrott.github.io/bbb-plugin-flat-theme/theme.css` always follows the newest version on `main`, and every release attaches it as `theme.css`.
-
-The 4.0.0 and 4.0.1 stylesheets are frozen in [`versions/`](versions): new changes only go to the newest version. The 4.0.0 one reaches the client through the `data-test` attributes and ids that 4.0.0 already had, so a few details need a newer client: the presenter badge in the user list, the color of your own chat messages, the ring on the avatar of whoever speaks and the unread dot on the icon bar.
+Pick the stylesheet for your version in the [table above](#pick-the-version-for-your-bigbluebutton). Every release also attaches both, as `theme.css` (4.0.5 or later) and `theme-4.0.0.css` (4.0.0 to 4.0.4).
 
 **For one user**, pass it on the `join` call:
 
 ```text
 userdata-bbb_custom_style_url=https://gustavotrott.github.io/bbb-plugin-flat-theme/theme.css
 ```
+
+(on 4.0.0 to 4.0.4: `https://gustavotrott.github.io/bbb-plugin-flat-theme/4.0.0/theme.css`)
 
 **For the whole server**, host it yourself (or use the GitHub Pages URL):
 
@@ -174,7 +185,7 @@ userdata-bbb_custom_style_url=https://gustavotrott.github.io/bbb-plugin-flat-the
    ```bash
    sudo mkdir -p /var/www/bigbluebutton-default/assets/plugins/bbb-plugin-flat-theme
    sudo curl -fsSL -o /var/www/bigbluebutton-default/assets/plugins/bbb-plugin-flat-theme/theme.css \
-     https://gustavotrott.github.io/bbb-plugin-flat-theme/4.0.1/theme.css   # the URL for your version
+     https://gustavotrott.github.io/bbb-plugin-flat-theme/theme.css   # or .../4.0.0/theme.css on 4.0.0 to 4.0.4
    ```
 
 2. Set `public.app.customStyleUrl` in `/etc/bigbluebutton/bbb-html5.yml`:
@@ -198,11 +209,11 @@ sudo mkdir -p /var/www/bigbluebutton-default/assets/plugins/bbb-plugin-flat-them
 sudo cp dist/* /var/www/bigbluebutton-default/assets/plugins/bbb-plugin-flat-theme/
 ```
 
-Then follow steps 2 and 3 of [Install on your server](#install-on-your-server). `npm run build-bundle` also writes `dist/theme.css` and copies the frozen stylesheets from `versions/`; `npm run build-css` does only that.
+Then follow steps 2 and 3 of [Install on your server](#install-on-your-server). `npm run build-bundle` builds both versions (`dist/` and `dist/4.0.0/`, each with the plugin, its `manifest.json` and `theme.css`); `npm run build-css` writes only the stylesheets.
 
 ## Customizing
 
-Colors and the icon bar width are CSS variables at the top of [`src/theme.css`](src/theme.css):
+Colors and the icon bar width are CSS variables at the top of [`src/theme.css`](src/theme.css) (and of [`src/4.0.0/theme.css`](src/4.0.0/theme.css) for 4.0.0 to 4.0.4):
 
 | Variable | Default | Used for |
 |---|---|---|
@@ -225,7 +236,8 @@ Some details worth knowing if you change the CSS:
 
 - The client positions the icon bar, sidebar panel, presentation and action bar in JS, with inline `left`/`top`/`width`/`height`. The theme only changes padding, color, border, radius and inner sizes. To make the icon bar narrower, the sidebar panel moves left by the difference and grows by the same amount, so it still meets the presentation.
 - The narrower icon bar only applies on screens with a mouse (`pointer: fine`, at least 768px wide). On phones the client uses a different width (48px), so the bar is left alone there.
-- Selectors use the client's static `bbb-*` classes (`block`, `block__element`, `block--state`), because styled-components class names change on every client build. A few elements without one still go by their `data-test` attribute.
+- Selectors use the client's static `bbb-*` classes (`block`, `block__element`, `block--state`), because styled-components class names change on every client build. In the 4.0.5 version only the icon bar labels, the media area button and "Clear all reactions" still go by their `data-test` attribute, as the client has no class for them.
+- The 4.0.0 version writes each class as `:is(.bbb-x, :where(<what 4.0.0 has>):nth-child(n))`, so the same rule works with and without the class, with the same weight.
 - Icons replace the `::before` glyph of the `icon-bbb-*` classes with an SVG used as a mask, so they still follow the text color.
 
 Tested on BigBlueButton 4.0.2 (`v4.0.x-develop` of 11/11/2026), on desktop and on an iPhone, with plugin SDK `1.0.0-beta`.

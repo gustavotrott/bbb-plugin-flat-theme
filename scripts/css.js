@@ -2,23 +2,15 @@
 // URL (public.app.customStyleUrl in settings.yml, or userdata-bbb_custom_style_url
 // on /join). Local images become data URIs and @import rules move to the top.
 //
-//   node scripts/css.js         dist/theme.css, for the newest BigBlueButton, plus the
-//                               frozen stylesheets for older versions, copied as they
-//                               are from versions/<version>/theme.css
-//   node scripts/css.js --root <dir> --version 4.0.3
-//                               builds the checkout in <dir> (another branch) into
-//                               dist/4.0.3/theme.css
+//   dist/theme.css        src/theme.css, for BigBlueButton 4.0.5 or later
+//   dist/4.0.0/theme.css  src/4.0.0/theme.css, for 4.0.0 to 4.0.4
+//
+// dist/4.0.1/ and dist/4.0.3/ are copies of dist/4.0.0/, so the URLs older
+// versions of this README gave keep working.
 const fs = require('fs');
 const path = require('path');
 
 const repo = path.resolve(__dirname, '..');
-const args = process.argv.slice(2);
-const opt = (name) => {
-  const i = args.indexOf(name);
-  return i >= 0 ? args.splice(i, 2)[1] : undefined;
-};
-const root = path.resolve(opt('--root') || repo);
-const version = opt('--version');
 const pkg = JSON.parse(fs.readFileSync(path.join(repo, 'package.json'), 'utf8'));
 const MIME = { '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp' };
 
@@ -32,12 +24,14 @@ function inline(file) {
   });
 }
 
-const imports = [];
-const body = inline(path.join(root, 'src', 'theme.css')).replace(/^@import\b.*;[ \t]*\n?/gm, (rule) => {
-  imports.push(rule.trim());
-  return '';
-}).trim();
-const css = (label) => [`/* ${pkg.name} ${pkg.version} for BigBlueButton ${label}. ${pkg.license} license. */`, ...imports, '', body, ''].join('\n');
+function stylesheet(src, label) {
+  const imports = [];
+  const body = inline(path.join(repo, src)).replace(/^@import\b.*;[ \t]*\n?/gm, (rule) => {
+    imports.push(rule.trim());
+    return '';
+  }).trim();
+  return [`/* ${pkg.name} ${pkg.version} for BigBlueButton ${label}. ${pkg.license} license. */`, ...imports, '', body, ''].join('\n');
+}
 
 function write(rel, text) {
   const file = path.join(repo, 'dist', rel);
@@ -46,14 +40,9 @@ function write(rel, text) {
   console.log(`dist/${rel}`, `${Math.round(text.length / 1024)} KB`);
 }
 
-if (version) {
-  write(path.join(version, 'theme.css'), css(version));
-} else {
-  write('theme.css', css('4.0.1 or later'));
-  // Older client versions: stylesheets frozen when that version was current
-  const frozen = path.join(repo, 'versions');
-  if (fs.existsSync(frozen)) {
-    fs.cpSync(frozen, path.join(repo, 'dist'), { recursive: true });
-    console.log(`dist/: ${fs.readdirSync(frozen).join(', ')} (frozen)`);
-  }
+write('theme.css', stylesheet('src/theme.css', '4.0.5 or later'));
+write('4.0.0/theme.css', stylesheet('src/4.0.0/theme.css', '4.0.0 to 4.0.4'));
+for (const alias of ['4.0.1', '4.0.3']) {
+  fs.cpSync(path.join(repo, 'dist', '4.0.0'), path.join(repo, 'dist', alias), { recursive: true });
+  console.log(`dist/${alias}/: copy of dist/4.0.0/`);
 }

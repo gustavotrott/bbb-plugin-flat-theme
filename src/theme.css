@@ -5,11 +5,12 @@
  * action bar) in JS with inline left/top/width/height, so this file only
  * touches padding, color, border, radius and inner sizes.
  *
- * Selectors use the client's static `bbb-*` classes (block, block__element,
- * block--state). This branch needs the classes added by
- * bigbluebutton/bigbluebutton#26415 (action buttons, menu items, crowd
- * actions...), so it has no data-test selectors left. Clients without them
- * use the main branch.
+ * This is the version for BigBlueButton 4.0.5 or later. Selectors use the
+ * client's static `bbb-*` classes (block, block__element, block--state),
+ * including the ones added in 4.0.5 by bigbluebutton/bigbluebutton#26415.
+ * A data-test attribute is used only where the client has no class: the
+ * icon bar labels, the media area button and "Clear all reactions".
+ * 4.0.0 to 4.0.4 use 4.0.0/theme.css.
  */
 
 :root {
@@ -326,33 +327,33 @@ body,
  * the two. The bbb-sidebar-content-auxiliary classes come from
  * bigbluebutton/bigbluebutton#26415; data-test covers earlier versions.
  */
-:is(.bbb-sidebar-content-auxiliary, div:has(> [data-test="sidebarContentAuxiliary"])) {
+.bbb-sidebar-content-auxiliary {
   padding: 0 !important;
   background: #fff !important;
   box-sizing: border-box !important;
   border-left: 1px solid var(--theme-line);
 }
 
-:is(.bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]) {
+.bbb-sidebar-content-auxiliary__panel {
   width: 100% !important;
   height: 100% !important;
   max-height: none !important;
 }
 
-:is(.bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]),
-:is(.bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]) > div {
+.bbb-sidebar-content-auxiliary__panel,
+.bbb-sidebar-content-auxiliary__panel > div {
   border-radius: 0 !important;
   box-shadow: none !important;
 }
 
 /* Empty second panel: a quiet note instead of a large heading */
-:is(.bbb-empty-panel, [data-test="emptyPanelTitle"] + div) {
+.bbb-empty-panel {
   justify-content: flex-start;
   gap: 16px !important;
   padding: 48px 32px !important;
 }
 
-:is(.bbb-empty-panel__icon, [data-test="emptyPanelTitle"] + div > i) {
+.bbb-empty-panel__icon {
   display: grid;
   place-items: center;
   width: 56px;
@@ -363,7 +364,7 @@ body,
   font-size: 0 !important;
 }
 
-:is(.bbb-empty-panel__icon, [data-test="emptyPanelTitle"] + div > i)::before {
+.bbb-empty-panel__icon::before {
   content: "" !important;
   width: 28px;
   height: 28px;
@@ -372,13 +373,13 @@ body,
   mask: url(./icons/columns-2.svg) center / contain no-repeat;
 }
 
-:is(.bbb-empty-panel__title, [data-test="emptyPanelTitle"] + div h2) {
+.bbb-empty-panel__title {
   font-size: 1.1rem !important;
   font-weight: 500 !important;
   color: var(--theme-text) !important;
 }
 
-:is(.bbb-empty-panel__description, [data-test="emptyPanelTitle"] + div p) {
+.bbb-empty-panel__description {
   max-width: 280px;
   font-size: .9rem !important;
   line-height: 1.5;
@@ -386,11 +387,11 @@ body,
 }
 
 /* The header button that opens the second panel: a split panel icon, on a light blue tile while it is open */
-:is(.bbb-multifunctional-mode-button, [data-test="enableMultiFunctionalMode"]) .icon-bbb-add_column {
+.bbb-multifunctional-mode-button .icon-bbb-add_column {
   display: inline-flex !important;
 }
 
-:is(.bbb-multifunctional-mode-button, [data-test="enableMultiFunctionalMode"]) .icon-bbb-add_column::before {
+.bbb-multifunctional-mode-button .icon-bbb-add_column::before {
   content: "" !important;
   display: block;
   width: 1em !important;
@@ -430,7 +431,7 @@ body,
   padding: 0 !important;
 }
 
-#chat-list {
+.bbb-chat__list {
   padding: 16px 16px 8px !important;
 }
 
@@ -452,7 +453,7 @@ body,
  * now sits in the form's bottom padding instead, so it takes no room of its
  * own and the field does not jump when someone starts typing.
  */
-.bbb-chat-form > div:has(> [data-test="typingIndicator"]) {
+.bbb-chat-form > div:has(> .bbb-chat__typing) {
   position: absolute;
   left: 16px;
   right: 16px;
@@ -481,25 +482,25 @@ body,
   box-shadow: none !important;
 }
 
-#message-input {
+.bbb-chat-form__textarea {
   box-sizing: border-box !important;
-  min-height: 40px;
+  min-height: 40px !important;
   padding: 9px 12px !important;
   border: 1px solid #D5D8DD !important;
   border-radius: 8px !important;
   background: #fff !important;
-  transition: border-color .12s ease, box-shadow .12s ease;
+  transition: border-color .12s ease, box-shadow .12s ease !important;
 }
 
-#message-input:focus,
-#message-input:focus-visible {
+.bbb-chat-form__textarea:focus,
+.bbb-chat-form__textarea:focus-visible {
   outline: none !important;
   border-color: var(--theme-primary) !important;
   box-shadow: 0 0 0 3px rgba(15, 112, 215, .18) !important;
 }
 
-.bbb-chat-form__input > div:has([data-test="sendMessageButton"]),
-[data-test="sendMessageButton"] {
+.bbb-chat-form__input > div:has(> .bbb-chat-form__send),
+.bbb-chat-form__send {
   flex: 0 0 auto;
   height: 40px !important;
 }
@@ -509,16 +510,16 @@ body,
  * the placeholder the same color as the caret, so on an empty box the caret
  * melts into the first letter. Taller line, blue caret, lighter placeholder.
  */
-#message-input {
+.bbb-chat-form__textarea {
   font-size: 1rem !important;
   line-height: 1.4 !important;
-  caret-color: var(--theme-primary);
+  caret-color: var(--theme-primary) !important;
   color: var(--theme-text) !important;
 }
 
-#message-input::placeholder {
+.bbb-chat-form__textarea::placeholder {
   color: #8A939E !important;
-  opacity: 1;
+  opacity: 1 !important;
 }
 
 /* Send: icon only, no filled square */
@@ -548,8 +549,8 @@ body,
 }
 
 /* Thin, quiet scrollbars in the panels */
-:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]),
-:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel, [data-test="sidebarContentAuxiliary"]) * {
+:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel),
+:is(.bbb-sidebar-content__panel, .bbb-sidebar-content-auxiliary__panel) * {
   scrollbar-width: thin;
   scrollbar-color: #C5CBD3 transparent;
 }
@@ -685,250 +686,222 @@ body,
 }
 
 /* ---------- Media area panel (screen share, slides, video...) ----------
- * The panel has no static classes: it goes by its id, the data-test of its
- * parts and its structure (a header, then a scrolling body).
  * It is a child of the action bar, so the action bar rules above reach the
- * buttons inside it and are undone here.
+ * buttons inside it and are undone here. The client already makes it a
+ * column that scrolls between the header and the Share button.
  */
-#mediaAreaDropUp {
+.bbb-media-sharing {
   /* Grows with the window (540px on a laptop, up to 720px on a large
      monitor) and never gets wider than a phone screen */
   width: min(calc(100vw - 48px), clamp(540px, 40vw, 720px)) !important;
   /* dvh: on phones 100vh is taller than what the browser bars leave visible */
-  max-height: calc(100vh - 80px);
-  max-height: calc(100dvh - 80px);
-  overflow: hidden;
+  max-height: calc(100vh - 80px) !important;
+  max-height: calc(100dvh - 80px) !important;
+  overflow: hidden !important;
   border-radius: 14px !important;
   box-shadow: 0 16px 48px rgba(16, 33, 51, .30), 0 0 0 1px rgba(16, 33, 51, .06) !important;
 }
 
-/* Header: same title as the sidebar panels, in regular case. Whoever is not
-   the presenter gets a single block with no header ("Request presenter"). */
-#mediaAreaDropUp > div:first-child:has(> h2) {
-  flex: 0 0 auto;
-  min-height: 56px;
-  box-sizing: border-box;
+/* Header: same title as the sidebar panels, in regular case */
+.bbb-media-sharing__header {
+  min-height: 56px !important;
+  box-sizing: border-box !important;
   padding: 8px 12px 8px 20px !important;
   border-bottom: 1px solid var(--theme-line) !important;
 }
 
-#mediaAreaDropUp > div:first-child h2 {
+.bbb-media-sharing__header h2 {
   text-transform: none !important;
   font-size: 1.2rem !important;
   font-weight: 600 !important;
-  letter-spacing: -.01em;
+  letter-spacing: -.01em !important;
   color: var(--theme-text) !important;
 }
 
 /* Whoever is not the presenter only gets a line of text and one button
    ("Take presenter"): a compact card, not a 540px one with a button as wide */
-#mediaAreaDropUp:not(:has(> div > h2)) {
+.bbb-media-sharing:has(> .bbb-media-sharing__become-presenter) {
   width: min(320px, calc(100vw - 48px)) !important;
 }
 
-#mediaAreaDropUp > div:nth-child(2) {
-  min-height: 0;
-  scrollbar-width: thin;
-  scrollbar-color: #C5CBD3 transparent;
+.bbb-media-sharing__content {
+  scrollbar-width: thin !important;
+  scrollbar-color: #C5CBD3 transparent !important;
 }
 
 /* Options: four wide tiles per row instead of 63px squares, so every label
    fits ("Share camera as content" was cut) */
-#mediaAreaDropUp > div:nth-child(2) > div:has(> div > button:first-child + div:last-child) {
+.bbb-media-sharing__options {
   grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)) !important;
   gap: 20px 12px !important;
   padding: 20px !important;
 }
 
-#mediaAreaDropUp > div:nth-child(2) > div > div:has(> button:first-child + div:last-child) {
+.bbb-media-sharing__option {
   width: 100% !important;
-  min-width: 0;
+  min-width: 0 !important;
   gap: 10px !important;
 }
 
-#mediaAreaDropUp > div:nth-child(2) > div > div > button:first-child:has(+ div:last-child) {
+.bbb-media-sharing__option-button {
   width: 100% !important;
   height: 76px !important;
   border: 0 !important;
   border-radius: 12px !important;
-  box-shadow: inset 0 0 0 1px rgba(16, 33, 51, .08);
-  transition: box-shadow .12s ease, transform .12s ease;
+  box-shadow: inset 0 0 0 1px rgba(16, 33, 51, .08) !important;
+  transition: box-shadow .12s ease, transform .12s ease !important;
 }
 
-#mediaAreaDropUp > div:nth-child(2) > div > div > button:first-child:has(+ div:last-child):hover {
-  box-shadow: inset 0 0 0 1.5px var(--theme-primary);
+.bbb-media-sharing__option-button:hover {
+  box-shadow: inset 0 0 0 1.5px var(--theme-primary) !important;
 }
 
-#mediaAreaDropUp > div:nth-child(2) > div > div > button:first-child:has(+ div:last-child):active {
-  transform: scale(.97);
+.bbb-media-sharing__option-button:active {
+  transform: scale(.97) !important;
 }
 
-#mediaAreaDropUp > div:nth-child(2) > div > div > button:first-child + div:last-child {
+.bbb-media-sharing__option-label {
   display: -webkit-box !important;
-  -webkit-box-orient: vertical;
+  -webkit-box-orient: vertical !important;
   -webkit-line-clamp: 3 !important;
   width: 100% !important;
   max-height: none !important;
   font-size: 13px !important;
-  font-weight: 500;
+  font-weight: 500 !important;
   line-height: 1.3 !important;
   color: var(--theme-text) !important;
 }
 
-/* Slides: back button, title */
-#mediaAreaDropUp > div:nth-child(2) > div > div:first-child:has(> button + span) {
+/* Slides, video link, camera: back button and title */
+.bbb-media-sharing__subview-header {
   padding: 16px 20px 12px !important;
 }
 
-#mediaAreaDropUp > div:nth-child(2) > div > div:first-child > button + span {
+.bbb-media-sharing__subview-title {
   font-size: 15px !important;
   font-weight: 600 !important;
   color: var(--theme-text) !important;
 }
 
-/*
- * Slides is a column that fits the panel: the upload box and the Share button
- * keep their height and the list of presentations takes what is left, with its
- * own scroll. So the button never leaves the screen, however short it is.
- */
-#mediaAreaDropUp > div:nth-child(2) > div:has(#upload-modal),
-#mediaAreaDropUp div:has(> #upload-modal),
-#upload-modal {
-  display: flex !important;
-  flex-direction: column;
-  flex: 1 1 auto;
-  min-height: 0;
-}
-
 /* Upload box: quieter dashes, a light fill, blue on hover. Phones get two of
    them (photos and documents). */
-#upload-modal > div:has(> input[type="file"]) {
-  flex: 0 0 auto !important;
+.bbb-presentation-uploader__dropzone {
   margin: 0 20px !important;
   padding: 18px 20px !important;
   border: 1.5px dashed #B9C6D6 !important;
   border-radius: 12px !important;
-  background: #F7F9FC;
-  transition: border-color .12s ease, background-color .12s ease;
+  background: #F7F9FC !important;
+  transition: border-color .12s ease, background-color .12s ease !important;
 }
 
-#upload-modal > div:has(> input[type="file"]) + div:has(> input[type="file"]) {
+.bbb-presentation-uploader__dropzone + .bbb-presentation-uploader__dropzone {
   margin-top: 8px !important;
 }
 
-#upload-modal > div:has(> input[type="file"]):hover {
+.bbb-presentation-uploader__dropzone:hover {
   border-color: var(--theme-primary) !important;
-  background: #EEF5FD;
+  background: #EEF5FD !important;
 }
 
 /* Touch screens: nothing to drag, so the boxes are compact */
 @media (pointer: coarse) {
-  #upload-modal > div:has(> input[type="file"]) {
+  .bbb-presentation-uploader__dropzone {
     padding: 6px 16px !important;
   }
 
-  #upload-modal > div:has(> input[type="file"]) p {
+  .bbb-presentation-uploader__dropzone p {
     margin: 0 !important;
   }
 }
 
 /*
- * Presentations: a grid (three per row on a laptop, two on a phone, more on a
- * large monitor) that scrolls down, instead of one row that
- * scrolls sideways after the second file. Every thumbnail gets the same 16:9
- * frame, so a portrait page (A4) sits inside it instead of stretching the row.
+ * Presentations: three per row on a laptop, two on a phone, more on a large
+ * monitor (the panel is wider here). Every thumbnail gets the same 16:9 frame,
+ * so a portrait page (A4) sits inside it instead of stretching the row.
  */
-#upload-modal > div:has(> [data-test="presentationItem"]) {
-  display: grid !important;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+.bbb-presentation-uploader__list {
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)) !important;
   gap: 16px 14px !important;
-  flex: 1 1 auto;
-  align-content: start;
-  min-height: 130px;
-  max-height: 640px;
   padding: 16px 20px 12px !important;
-  overflow-x: hidden !important;
-  overflow-y: auto !important;
-  scrollbar-width: thin;
-  scrollbar-color: #C5CBD3 transparent;
 }
 
-#upload-modal [data-test="presentationItem"] {
+.bbb-presentation-uploader__item {
   width: auto !important;
-  min-width: 0;
+  min-width: 0 !important;
   max-height: none !important;
 }
 
-#upload-modal [data-test="presentationThumbnail"] {
-  aspect-ratio: 16 / 9;
+.bbb-presentation-uploader__thumbnail {
+  aspect-ratio: 16 / 9 !important;
   height: auto !important;
   border-radius: 10px !important;
   background: #EEF1F5 !important;
-  transition: box-shadow .12s ease;
+  transition: box-shadow .12s ease !important;
 }
 
-#upload-modal [data-test="presentationThumbnail"]:hover {
-  box-shadow: 0 0 0 3px rgba(15, 112, 215, .18);
+.bbb-presentation-uploader__thumbnail:hover {
+  box-shadow: 0 0 0 3px rgba(15, 112, 215, .18) !important;
 }
 
-#upload-modal [data-test="presentationThumbnail"] img {
+.bbb-presentation-uploader__thumbnail img {
   width: 100% !important;
   height: 100% !important;
   object-fit: contain !important;
 }
 
 /* File name and its two buttons: readable name, two matching 28px buttons */
-#upload-modal [data-test="presentationItem"] > div:last-child {
-  gap: 2px;
+.bbb-presentation-uploader__item > :last-child {
+  gap: 2px !important;
   margin-top: 6px !important;
 }
 
-#upload-modal [data-test="presentationName"] {
+.bbb-presentation-uploader__name {
   display: block !important;
-  min-width: 0;
-  white-space: nowrap;
+  min-width: 0 !important;
+  white-space: nowrap !important;
   font-size: 12.5px !important;
   font-weight: 500 !important;
-  line-height: 1.3;
+  line-height: 1.3 !important;
   color: var(--theme-text) !important;
 }
 
-#upload-modal [data-test="presentationItem"] .bbb-button--circle > .bbb-button__icon,
-#upload-modal [data-test="removePresentation"] {
+.bbb-presentation-uploader__item .bbb-button--circle > .bbb-button__icon,
+.bbb-presentation-uploader__remove {
   display: flex !important;
-  align-items: center;
-  justify-content: center;
+  align-items: center !important;
+  justify-content: center !important;
   width: 28px !important;
   height: 28px !important;
   padding: 0 !important;
   border-radius: 8px !important;
   background: transparent !important;
   color: #6B7280 !important;
-  transition: background-color .12s ease, color .12s ease;
+  transition: background-color .12s ease, color .12s ease !important;
 }
 
-#upload-modal [data-test="presentationItem"] :is(.bbb-button__icon, [data-test="removePresentation"]) > i {
+.bbb-presentation-uploader__item :is(.bbb-button__icon, .bbb-presentation-uploader__remove) > i {
   font-size: 16px !important;
   color: inherit !important;
 }
 
-#upload-modal [data-test="presentationItem"] .bbb-button--circle:hover > .bbb-button__icon {
+.bbb-presentation-uploader__item .bbb-button--circle:hover > .bbb-button__icon {
   background: #E9EDF3 !important;
   color: var(--theme-text) !important;
 }
 
-#upload-modal [data-test="removePresentation"]:hover {
+.bbb-presentation-uploader__remove:hover {
   background: #FDECEA !important;
   color: var(--theme-danger) !important;
 }
 
 /* Video link: a real text field in a quiet box, instead of an underline in
-   a dashed frame that looks like the upload box */
-#mediaAreaDropUp div:has(> div > .MuiTextField-root) {
+   a dashed frame that looks like the upload box. The field has no class of
+   its own, so it goes by the MUI one. */
+.bbb-media-sharing__subview-content div:has(> div > .MuiTextField-root) {
   padding: 0 20px 16px !important;
 }
 
-#mediaAreaDropUp div:has(> .MuiTextField-root) {
+.bbb-media-sharing__subview-content div:has(> .MuiTextField-root) {
   align-items: stretch !important;
   gap: 12px !important;
   padding: 16px !important;
@@ -937,46 +910,45 @@ body,
   background: #F7F9FC !important;
 }
 
-#mediaAreaDropUp .MuiInput-root {
-  padding: 5px 12px;
-  border: 1px solid #D5D8DD;
-  border-radius: 8px;
-  background: #fff;
-  transition: border-color .12s ease, box-shadow .12s ease;
+.bbb-media-sharing .MuiInput-root {
+  padding: 5px 12px !important;
+  border: 1px solid #D5D8DD !important;
+  border-radius: 8px !important;
+  background: #fff !important;
+  transition: border-color .12s ease, box-shadow .12s ease !important;
 }
 
-#mediaAreaDropUp .MuiInput-root::before,
-#mediaAreaDropUp .MuiInput-root::after {
+.bbb-media-sharing .MuiInput-root::before,
+.bbb-media-sharing .MuiInput-root::after {
   display: none !important;
 }
 
-#mediaAreaDropUp .MuiInput-root:focus-within {
-  border-color: var(--theme-primary);
-  box-shadow: 0 0 0 3px rgba(15, 112, 215, .18);
+.bbb-media-sharing .MuiInput-root:focus-within {
+  border-color: var(--theme-primary) !important;
+  box-shadow: 0 0 0 3px rgba(15, 112, 215, .18) !important;
 }
 
-#mediaAreaDropUp .MuiInput-root input {
+.bbb-media-sharing .MuiInput-root input {
   border-radius: 0 !important;
-  color: var(--theme-text);
+  color: var(--theme-text) !important;
 }
 
-#mediaAreaDropUp .MuiInput-root input::placeholder {
-  color: #8A939E;
-  opacity: 1;
+.bbb-media-sharing .MuiInput-root input::placeholder {
+  color: #8A939E !important;
+  opacity: 1 !important;
 }
 
 /* Share: same height as the other buttons, not a 50px slab */
-#mediaAreaDropUp div:has(> button:only-child:is([data-test="sharePresentationButton"], [data-test="ShareExternalVideo"])) {
-  flex: 0 0 auto;
+.bbb-media-sharing__footer {
   padding: 12px 20px 16px !important;
   border-top: 1px solid var(--theme-line) !important;
 }
 
-#mediaAreaDropUp :is([data-test="sharePresentationButton"], [data-test="ShareExternalVideo"]) {
-  height: 44px;
+.bbb-media-sharing__footer button {
+  height: 44px !important;
   padding: 0 16px !important;
   border-radius: 10px !important;
-  font-size: 14px;
+  font-size: 14px !important;
 }
 
 /* ---------- Presentation ---------- */
@@ -1051,7 +1023,7 @@ body,
 
 .bbb-presentation-toolbar .bbb-button:not(.bbb-button--primary) > .bbb-button__icon,
 .bbb-presentation-toolbar select,
-.bbb-presentation-toolbar [data-test="resetZoomButton"] {
+.bbb-presentation-toolbar .bbb-presentation-toolbar__zoom-reset {
   height: 32px !important;
   box-sizing: border-box !important;
   border: 0 !important;
@@ -1068,7 +1040,7 @@ body,
 
 .bbb-presentation-toolbar .bbb-button:not(.bbb-button--primary):hover > .bbb-button__icon,
 .bbb-presentation-toolbar select:hover,
-.bbb-presentation-toolbar [data-test="resetZoomButton"]:hover {
+.bbb-presentation-toolbar .bbb-presentation-toolbar__zoom-reset:hover {
   background: var(--toolbar-tile-hover) !important;
 }
 
@@ -1076,18 +1048,18 @@ body,
   gap: 1px;
 }
 
-.bbb-presentation-toolbar [data-test="prevSlide"] > .bbb-button__icon,
-.bbb-presentation-toolbar [data-test="zoomOutBtn"] > .bbb-button__icon {
+.bbb-presentation-toolbar .bbb-presentation-toolbar__prev > .bbb-button__icon,
+.bbb-presentation-toolbar .bbb-presentation-toolbar__zoom-out > .bbb-button__icon {
   border-radius: 8px 0 0 8px !important;
 }
 
-.bbb-presentation-toolbar [data-test="nextSlide"] > .bbb-button__icon,
-.bbb-presentation-toolbar [data-test="zoomInBtn"] > .bbb-button__icon {
+.bbb-presentation-toolbar .bbb-presentation-toolbar__next > .bbb-button__icon,
+.bbb-presentation-toolbar .bbb-presentation-toolbar__zoom-in > .bbb-button__icon {
   border-radius: 0 8px 8px 0 !important;
 }
 
 .bbb-presentation-toolbar__slide-controls select,
-.bbb-presentation-toolbar [data-test="resetZoomButton"] {
+.bbb-presentation-toolbar .bbb-presentation-toolbar__zoom-reset {
   margin: 0 1px !important;
   border-radius: 0 !important;
 }
@@ -1111,7 +1083,7 @@ body,
 }
 
 /* Presenter badge on the top left of the presenter's camera */
-div:has(> .bbb-webcam__presenter-badge) {
+.bbb-webcam__pin-area:has(> .bbb-webcam__presenter-badge) {
   border-radius: 6px !important;
   background: rgba(0, 0, 0, .6) !important;
 }
@@ -1130,7 +1102,7 @@ div:has(> .bbb-webcam__presenter-badge) {
  * so they stop competing with the videos. On phones the arrows of the page
  * bar were 7px glyphs: now 16px chevrons.
  */
-:is([data-test="previousPageVideoPaginationBtn"], [data-test="nextPageVideoPaginationBtn"]) {
+:is(:not(.bbb-webcam-pagination) > .bbb-webcam-pagination__prev, :not(.bbb-webcam-pagination) > .bbb-webcam-pagination__next) {
   border-color: transparent !important;
   border-radius: var(--theme-radius) !important;
   background: rgba(255, 255, 255, .12) !important;
@@ -1138,11 +1110,11 @@ div:has(> .bbb-webcam__presenter-badge) {
   transition: background-color .12s ease;
 }
 
-:is([data-test="previousPageVideoPaginationBtn"], [data-test="nextPageVideoPaginationBtn"]):hover {
+:is(:not(.bbb-webcam-pagination) > .bbb-webcam-pagination__prev, :not(.bbb-webcam-pagination) > .bbb-webcam-pagination__next):hover {
   background: rgba(255, 255, 255, .22) !important;
 }
 
-:is([data-test="mobilePrevPageBtn"], [data-test="mobileNextPageBtn"]) i {
+:is(.bbb-webcam-pagination > .bbb-webcam-pagination__prev, .bbb-webcam-pagination > .bbb-webcam-pagination__next) i {
   font-size: 16px !important;
 }
 
@@ -1232,12 +1204,12 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
  * The client draws the pulse on the avatar's first child; it is turned off
  * there and the ring goes on the avatar itself, keyed by its static class.
  */
-.bbb-avatar > div:first-child {
+.bbb-avatar__talking {
   animation: none !important;
   background-color: transparent !important;
 }
 
-.bbb-avatar > div:first-child::before {
+.bbb-avatar__talking::before {
   display: none !important;
 }
 
@@ -1275,28 +1247,28 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
 }
 
 /* Name tag: the client draws a second, wider dark box behind it */
-div:has(> .bbb-webcam__name) {
+.bbb-webcam__name-wrapper {
   background: transparent !important;
 }
 
 /* [polish:chat] Messages: room between people, quieter time, pill-shaped
    system notices ("X is now the presenter") */
-.bbb-chat-message:has(.bbb-chat-message__name):not(:first-child) {
+.bbb-chat-message:has(.bbb-chat-message__header):not(:first-child) {
   margin-top: 20px !important;
 }
 
-.bbb-chat-message .chat-message-content {
+.bbb-chat-message .bbb-chat-message__bubble {
   border-radius: 10px !important;
 }
 
 /* A speech bubble: on the first message of each person, the corner next to
    the name is almost square. The ones that follow are round all over. */
-.bbb-chat-message:has(.bbb-chat-message__name) .chat-message-content {
+.bbb-chat-message:has(.bbb-chat-message__header) .bbb-chat-message__bubble {
   border-radius: 2px 10px 10px 10px !important;
 }
 
 /* Messages in a row from the same person sit closer together */
-.bbb-chat-message:not(.bbb-chat-message--system):not(:has(.bbb-chat-message__name)) {
+.bbb-chat-message:not(.bbb-chat-message--system):not(:has(.bbb-chat-message__header)) {
   margin-top: 5px !important;
 }
 
@@ -1306,11 +1278,11 @@ div:has(> .bbb-webcam__name) {
 }
 
 /* Your own messages in a light blue, so the two sides of a conversation differ */
-.bbb-chat-message:not(.bbb-chat-message--system) .chat-message-content {
+.bbb-chat-message:not(.bbb-chat-message--system) .bbb-chat-message__bubble {
   background-color: #F1F3F6 !important;
 }
 
-.bbb-chat-message--own:not(.bbb-chat-message--system) .chat-message-content {
+.bbb-chat-message--own:not(.bbb-chat-message--system) .bbb-chat-message__bubble {
   background-color: #DDEBFB !important;
 }
 
@@ -1319,15 +1291,15 @@ div:has(> .bbb-webcam__name) {
 }
 
 /* The time sits right after the name, not on the far side of the row */
-.bbb-chat-message__name + div:empty {
+.bbb-chat-message__header-spacer {
   display: none !important;
 }
 
-.bbb-chat-message:not(.bbb-chat-message--system) .chat-message-content {
+.bbb-chat-message:not(.bbb-chat-message--system) .bbb-chat-message__bubble {
   transition: box-shadow .12s ease;
 }
 
-.bbb-chat-message:not(.bbb-chat-message--system) .chat-message-content:hover {
+.bbb-chat-message:not(.bbb-chat-message--system) .bbb-chat-message__bubble:hover {
   box-shadow: inset 0 0 0 1px rgba(15, 112, 215, .45);
 }
 
@@ -1361,13 +1333,13 @@ div:has(> .bbb-webcam__name) {
  * and they wrap instead of leaving the panel. Which ones are yours is still
  * told by the client's own background, the only place that state lives.
  */
-.bbb-chat-message div:has(> [data-test="messageReactionItem"]) {
+.bbb-chat-message__reactions {
   flex-wrap: wrap;
   gap: 6px !important;
   margin: 6px 0 4px !important;
 }
 
-[data-test="messageReactionItem"] {
+.bbb-chat-message__reaction {
   align-items: center;
   height: 26px;
   padding: 0 9px !important;
@@ -1375,16 +1347,16 @@ div:has(> .bbb-webcam__name) {
   transition: border-color .12s ease;
 }
 
-[data-test="messageReactionItem"]:hover {
+.bbb-chat-message__reaction:hover {
   border-color: var(--theme-primary) !important;
 }
 
-[data-test="messageReactionItem"] em-emoji {
+.bbb-chat-message__reaction em-emoji {
   margin-right: 5px !important;
   font-size: 15px;
 }
 
-[data-test="messageReactionItem"] > span:not(.sr-only) {
+.bbb-chat-message__reaction > span:not(.sr-only) {
   font-size: 12px;
   font-weight: 600;
   color: #4E5A66;
@@ -1428,7 +1400,7 @@ em-emoji-picker {
 }
 
 /* Softer scroll shadow at the top and bottom of the message list */
-#chat-list {
+.bbb-chat__list {
   background:
     linear-gradient(#fff 30%, rgba(255, 255, 255, 0)),
     linear-gradient(rgba(255, 255, 255, 0), #fff 70%) 0 100%,
@@ -1614,7 +1586,7 @@ em-emoji-picker {
     height: 44px !important;
   }
 
-  #message-input {
+  .bbb-chat-form__textarea {
     font-size: 16px !important;
   }
 }
@@ -1679,8 +1651,8 @@ em-emoji-picker {
 }
 
 /* Destructive actions in red */
-.MuiMenu-paper .MuiMenuItem-root:is([data-test="endMeetingButton"], [data-test="removeUser"]),
-.MuiMenu-paper .MuiMenuItem-root:is([data-test="endMeetingButton"], [data-test="removeUser"]) * {
+.MuiMenu-paper .MuiMenuItem-root:is(.bbb-menu__item--end-meeting, .bbb-menu__item--remove-user),
+.MuiMenu-paper .MuiMenuItem-root:is(.bbb-menu__item--end-meeting, .bbb-menu__item--remove-user) * {
   color: var(--theme-danger) !important;
 }
 
@@ -2080,7 +2052,7 @@ em-emoji-picker {
 
 /* Slide toolbar: previous, next, zoom out and zoom in */
 .bbb-presentation-toolbar :is(.icon-bbb-left_arrow, .icon-bbb-right_arrow, .icon-bbb-substract, .icon-bbb-add)::before,
-:is([data-test="previousPageVideoPaginationBtn"], [data-test="nextPageVideoPaginationBtn"], [data-test="mobilePrevPageBtn"], [data-test="mobileNextPageBtn"]) :is(.icon-bbb-left_arrow, .icon-bbb-right_arrow)::before {
+:is(:not(.bbb-webcam-pagination) > .bbb-webcam-pagination__prev, :not(.bbb-webcam-pagination) > .bbb-webcam-pagination__next, .bbb-webcam-pagination > .bbb-webcam-pagination__prev, .bbb-webcam-pagination > .bbb-webcam-pagination__next) :is(.icon-bbb-left_arrow, .icon-bbb-right_arrow)::before {
   content: "" !important;
   display: block;
   width: 1em;
@@ -2095,13 +2067,13 @@ em-emoji-picker {
 }
 
 .bbb-presentation-toolbar .icon-bbb-left_arrow::before,
-:is([data-test="previousPageVideoPaginationBtn"], [data-test="mobilePrevPageBtn"]) .icon-bbb-left_arrow::before {
+:is(:not(.bbb-webcam-pagination) > .bbb-webcam-pagination__prev, .bbb-webcam-pagination > .bbb-webcam-pagination__prev) .icon-bbb-left_arrow::before {
   -webkit-mask-image: url(./icons/chevron-left.svg);
   mask-image: url(./icons/chevron-left.svg);
 }
 
 .bbb-presentation-toolbar .icon-bbb-right_arrow::before,
-:is([data-test="nextPageVideoPaginationBtn"], [data-test="mobileNextPageBtn"]) .icon-bbb-right_arrow::before {
+:is(:not(.bbb-webcam-pagination) > .bbb-webcam-pagination__next, .bbb-webcam-pagination > .bbb-webcam-pagination__next) .icon-bbb-right_arrow::before {
   -webkit-mask-image: url(./icons/chevron-right.svg);
   mask-image: url(./icons/chevron-right.svg);
 }

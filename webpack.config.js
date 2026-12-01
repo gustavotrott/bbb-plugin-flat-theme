@@ -2,9 +2,12 @@
 const CopyWebpackPlugin = require('copy-webpack-plugin');
 const path = require('path');
 
-module.exports = {
-  entry: './src/index.tsx',
+// Two builds of the same plugin: dist/ for BigBlueButton 4.0.5 or later and
+// dist/4.0.0/ for 4.0.0 to 4.0.4. Each has its own manifest.json.
+const build = (entry, dir) => ({
+  entry,
   output: {
+    path: path.resolve(__dirname, 'dist', dir),
     filename: 'BbbPluginFlatTheme.js',
     library: 'BbbPluginFlatTheme',
     libraryTarget: 'umd',
@@ -54,4 +57,9 @@ module.exports = {
       ],
     }),
   ],
-};
+});
+
+module.exports = [
+  build('./src/index.tsx', ''),
+  { ...build('./src/4.0.0/index.tsx', '4.0.0'), devServer: undefined },
+];
